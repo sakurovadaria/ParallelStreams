@@ -41,4 +41,10 @@ public class FacultyController {
         }
         return ResponseEntity.ok(updatedFaculty);
     }
+
+    @GetMapping("/longest-name")
+    public ResponseEntity<String> getLongestFacultyName() {
+        return ResponseEntity.ok(facultyService.getLongestFacultyName());
+    }
+
 }

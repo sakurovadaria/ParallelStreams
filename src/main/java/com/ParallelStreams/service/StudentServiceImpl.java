@@ -65,7 +65,11 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Double averageAge() {
-        return studentRepository.averageAge();
+        logger.info("Запрос на получение среднего возраста студентов");
+        return studentRepository.findAll().stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0.0);
     }
 
     @Override
@@ -78,6 +82,18 @@ public class StudentServiceImpl implements StudentService {
 
         studentRepository.deleteById(id);
     }
+
+
+    public List<String> getStudentsNamesStartingWithA() {
+        logger.info("Запрос на получение студентов, имена которых начинаются с 'A'");
+        return studentRepository.findAll().stream()
+                .map(Student::getName)
+                .filter(name -> name.startsWith("A"))
+                .map(String::toUpperCase)
+                .sorted()
+                .toList();
+    }
+
 
     @Override
     public Collection<Student> getAllStudents() {

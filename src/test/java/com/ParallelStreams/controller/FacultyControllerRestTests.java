@@ -25,6 +25,20 @@ public class FacultyControllerRestTests {
         return "http://localhost:" + port + "/faculty";
     }
 
+    @Test
+    void testGetLongestFacultyName() {
+        testRestTemplate.postForEntity(baseUrl(), new Faculty("Slytherin", "green"), Faculty.class);
+        testRestTemplate.postForEntity(baseUrl(), new Faculty("Ravenclaw", "blue"), Faculty.class);
+        testRestTemplate.postForEntity(baseUrl(), new Faculty("Hufflepuff", "yellow"), Faculty.class);
+
+        ResponseEntity<String> response = testRestTemplate.getForEntity(
+                baseUrl() + "/longest-name",
+                String.class
+        );
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).isEqualTo("Hufflepuff");
+    }
 
     @Test
     public void testCreateFaculty() {

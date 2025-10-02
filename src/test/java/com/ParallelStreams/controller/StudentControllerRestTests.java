@@ -25,6 +25,38 @@ public class StudentControllerRestTests {
         return "http://localhost:" + port + "/students";
     }
 
+    @Test
+    void testGetStudentsNamesStartingWithA() {
+        // Создадим несколько студентов
+        testRestTemplate.postForEntity(baseUrl(), new Student(20, "Albus"), Student.class);
+        testRestTemplate.postForEntity(baseUrl(), new Student(21, "Arthur"), Student.class);
+        testRestTemplate.postForEntity(baseUrl(), new Student(22, "Hermione"), Student.class);
+
+        ResponseEntity<String[]> response = testRestTemplate.getForEntity(
+                baseUrl() + "/names-starting-with-a",
+                String[].class
+        );
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).containsExactly("ALBUS", "ARTHUR");
+    }
+
+    @Test
+    void testGetAverageAge() {
+        // создаём студентов
+        testRestTemplate.postForEntity(baseUrl(), new Student(20, "Harry"), Student.class);
+        testRestTemplate.postForEntity(baseUrl(), new Student(22, "Hermione"), Student.class);
+        testRestTemplate.postForEntity(baseUrl(), new Student(18, "Ron"), Student.class);
+
+        ResponseEntity<Double> response = testRestTemplate.getForEntity(
+                baseUrl() + "/average-age",
+                Double.class
+        );
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody()).isEqualTo((20.0 + 22.0 + 18.0) / 3.0);
+    }
 
     @Test
     public void testCreateStudent() {

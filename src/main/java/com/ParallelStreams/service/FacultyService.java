@@ -10,5 +10,7 @@ public interface FacultyService {
     Faculty updateFaculty(Faculty faculty, Long id);
 
     void removeFaculty(Long id);
+
+    String getLongestFacultyName();
 }
 
