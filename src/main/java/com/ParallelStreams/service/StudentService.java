@@ -22,4 +22,6 @@ public interface StudentService {
 
 
     Collection<Student> getAllStudents();
+
+    List<String> getStudentsNamesStartingWithA();
 }

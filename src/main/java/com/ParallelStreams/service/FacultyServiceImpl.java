@@ -7,6 +7,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
+
 @Service
 public class FacultyServiceImpl implements FacultyService{
 
@@ -63,4 +65,16 @@ public class FacultyServiceImpl implements FacultyService{
 
         facultyRepository.deleteById(id);
     }
+
+
+    @Override
+    public String getLongestFacultyName() {
+        logger.info("Запрос на получение факультета с самым длинным названием");
+
+        return facultyRepository.findAll().stream()
+                .map(Faculty::getName)
+                .max(Comparator.comparingInt(String::length))
+                .orElse("Факультетов нет");
+    }
+
 }

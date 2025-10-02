@@ -12,12 +12,13 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
+import java.util.List;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(StudentController.class)
 public class StudentControllerTest {
@@ -27,7 +28,29 @@ public class StudentControllerTest {
     @MockitoBean
     private StudentService studentService;
 
+    @Test
+    void testGetStudentsNamesStartingWithA() throws Exception {
+        List<String> mockNames = List.of("ALBUS", "ARTHUR", "ALEX");
+        when(studentService.getStudentsNamesStartingWithA()).thenReturn(mockNames);
 
+        mockMvc.perform(MockMvcRequestBuilders.get("/students/names-starting-with-a"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(3))
+                .andExpect(jsonPath("$[0]").value("ALBUS"))
+                .andExpect(jsonPath("$[1]").value("ARTHUR"))
+                .andExpect(jsonPath("$[2]").value("ALEX"));
+    }
+
+    @Test
+    void testGetAverageAge() throws Exception {
+        when(studentService.averageAge()).thenReturn(20.5);
+
+        mockMvc.perform(MockMvcRequestBuilders.get("/students/average-age"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(content().string("20.5"));
+    }
 
     @Test
     public void testGetStudentById() throws Exception {

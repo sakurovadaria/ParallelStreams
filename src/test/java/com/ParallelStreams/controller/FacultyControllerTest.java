@@ -13,8 +13,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(FacultyController.class)
 public class FacultyControllerTest {
@@ -25,6 +24,15 @@ public class FacultyControllerTest {
     @MockitoBean
     private FacultyService facultyService;
 
+    @Test
+    void testGetLongestFacultyName() throws Exception {
+        when(facultyService.getLongestFacultyName()).thenReturn("Faculty of Dark Arts");
+
+        mockMvc.perform(MockMvcRequestBuilders.get("/faculties/longest-name"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(content().string("Faculty of Dark Arts"));
+    }
 
     @Test
     public void testGetFacultyById() throws Exception {

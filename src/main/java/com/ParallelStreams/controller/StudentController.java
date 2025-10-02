@@ -59,6 +59,9 @@ public class StudentController {
         return ResponseEntity.ok(studentService.averageAge());
     }
 
+    @GetMapping("/names-starting-with-a")
+    public ResponseEntity<List<String>> getStudentsNamesStartingWithA(){return ResponseEntity.ok(studentService.getStudentsNamesStartingWithA());}
+
     @GetMapping("/last-five")
     public ResponseEntity<List<Student>> getLastFiveStudents() {
         return ResponseEntity.ok(studentService.getLastFiveStudents());
